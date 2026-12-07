@@ -144,7 +144,7 @@ export function SiteHeader() {
 
         <div className="site-header__actions">
           <ThemeToggle />
-          <Button asChild size="sm" className="site-header__cta">
+          <Button asChild size="sm" className="site-header__cta site-cta">
             <Link to="/" hash="contact">
               Talk to us
               <ArrowUpRight aria-hidden="true" />
@@ -187,7 +187,7 @@ export function SiteHeader() {
             </nav>
 
             <div className="site-mobile-menu__footer">
-              <Button asChild size="lg" className="w-full">
+              <Button asChild size="lg" className="w-full site-cta">
                 <Link to="/" hash="contact" onClick={() => setMenuOpen(false)}>
                   Talk to us
                   <ArrowUpRight aria-hidden="true" />

@@ -1,5 +1,13 @@
-import { useState, type FormEvent } from "react";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  Phone,
+  RotateCcw,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,6 +27,11 @@ export function ContactSection() {
   const [feedback, setFeedback] = useState<{ kind: "success" | "error"; message: string } | null>(
     null,
   );
+  const feedbackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (feedback) feedbackRef.current?.focus();
+  }, [feedback]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -121,7 +134,10 @@ export function ContactSection() {
             <div className="contact-split__form-grid">
               <label className="grid gap-2 text-sm font-medium" htmlFor="contact-name">
                 <span>
-                  Name <span className="text-clay">*</span>
+                  Name{" "}
+                  <span className="text-clay-deep" aria-hidden="true">
+                    *
+                  </span>
                 </span>
                 <Input
                   id="contact-name"
@@ -139,7 +155,10 @@ export function ContactSection() {
               </label>
               <label className="grid gap-2 text-sm font-medium" htmlFor="contact-email">
                 <span>
-                  Email <span className="text-clay">*</span>
+                  Email{" "}
+                  <span className="text-clay-deep" aria-hidden="true">
+                    *
+                  </span>
                 </span>
                 <Input
                   id="contact-email"
@@ -175,7 +194,10 @@ export function ContactSection() {
 
             <label className="grid gap-2 text-sm font-medium" htmlFor="contact-message">
               <span>
-                Message <span className="text-clay">*</span>
+                Message{" "}
+                <span className="text-clay-deep" aria-hidden="true">
+                  *
+                </span>
               </span>
               <Textarea
                 id="contact-message"
@@ -193,21 +215,47 @@ export function ContactSection() {
             </label>
 
             {feedback ? (
-              <p
-                className={
-                  feedback.kind === "success"
-                    ? "text-sm text-brand-green"
-                    : "text-sm text-destructive"
-                }
+              <div
+                className={`form-status form-status--${feedback.kind}`}
                 role="status"
                 aria-live="polite"
+                ref={feedbackRef}
+                tabIndex={-1}
               >
-                {feedback.message}
-              </p>
+                {feedback.kind === "success" ? (
+                  <CheckCircle2 size={18} aria-hidden="true" />
+                ) : (
+                  <AlertCircle size={18} aria-hidden="true" />
+                )}
+                <div>
+                  <strong>
+                    {feedback.kind === "success" ? "Message received" : "Could not send"}
+                  </strong>
+                  <p>{feedback.message}</p>
+                  {feedback.kind === "success" ? (
+                    <div className="form-status__actions">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setFeedback(null)}
+                      >
+                        <RotateCcw size={14} aria-hidden="true" />
+                        Send another message
+                      </Button>
+                    </div>
+                  ) : null}
+                </div>
+              </div>
             ) : null}
 
+            <p className="contact-split__privacy">
+              We use your details only to reply to this enquiry. For the quickest response, email{" "}
+              <a href="mailto:info@prokagno.co.in">info@prokagno.co.in</a>.
+            </p>
+
             <Button
-              className="w-full self-start sm:w-auto"
+              className="w-full self-start site-cta sm:w-auto"
               type="submit"
               size="lg"
               disabled={sending}

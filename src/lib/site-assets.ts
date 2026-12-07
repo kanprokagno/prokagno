@@ -6,9 +6,10 @@
  * Keep the keys stable — pages and content modules import from here.
  */
 export const siteAssets = {
-  logo: "/brand/kanprokagno-mark.png",
+  logo: "/brand/kanprokagno-logo.png",
   logoMark: "/brand/kanprokagno-mark.png",
   logoFull: "/brand/kanprokagno-logo.png",
+  logoLight: "/brand/kanprokagno-logo-light.png",
   iotHero: "/images/iot-hero.jpg",
   droneHero: "/images/drone-hero.jpg",
   conceptService: "/images/concept-service.jpg",
@@ -20,6 +21,7 @@ export const siteAssets = {
   roboticsTraining: "/images/robotics-training.jpg",
   cyberTraining: "/images/cyber-training.jpg",
   developmentTraining: "/images/development-training.jpg",
-  leafBoard: "/images/leaf-board.png",
+  leafBoard: "/images/leaf-board.webp",
+  leafBoardSmall: "/images/leaf-board-900.webp",
   team: "/images/team.jpg",
 } as const;

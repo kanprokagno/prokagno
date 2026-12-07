@@ -19,11 +19,19 @@ export function BrandLockup({ className, tone = "default", size = "default" }: B
       )}
     >
       <img
-        className="brand-lockup__logo"
+        className="brand-lockup__logo brand-lockup__logo--full"
         src={siteAssets.logoFull}
         alt=""
-        width={1654}
-        height={667}
+        width={1200}
+        height={468}
+        decoding="async"
+      />
+      <img
+        className="brand-lockup__logo brand-lockup__logo--light"
+        src={siteAssets.logoLight}
+        alt=""
+        width={1200}
+        height={468}
         decoding="async"
       />
     </span>

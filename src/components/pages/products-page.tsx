@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -26,6 +27,7 @@ import {
 
 import { Reveal } from "@/components/editorial/reveal";
 import { SectionHeader } from "@/components/editorial/section-header";
+import { PreorderForm } from "@/components/preorder-form";
 import { Button } from "@/components/ui/button";
 import { leafBoard } from "@/lib/leaf-board";
 
@@ -87,16 +89,14 @@ function ShopHero() {
           </p>
 
           <div className="shop-hero__actions">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="site-cta">
               <a href="#leaf-board">
                 Explore the Leaf Board
                 <ArrowRight aria-hidden="true" />
               </a>
             </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/" hash="contact">
-                Register interest
-              </Link>
+            <Button asChild variant="outline" size="lg" className="site-cta">
+              <a href="#preorder">Register interest</a>
             </Button>
           </div>
         </div>
@@ -132,6 +132,21 @@ function ShopHero() {
   );
 }
 
+function ShopJumpNav() {
+  return (
+    <nav className="shop-jump" aria-label="On this page">
+      <div className="site-container shop-jump__inner">
+        <a href="#leaf-board">Overview</a>
+        <a href="#leaf-specs">Specifications</a>
+        <a href="#leaf-features">Features</a>
+        <a href="#leaf-preorder">Variants</a>
+        <a href="#preorder">Pre-order</a>
+        <a href="#leaf-docs">Documentation</a>
+      </div>
+    </nav>
+  );
+}
+
 function LeafHero() {
   return (
     <section className="site-section leaf-hero" id="leaf-board" aria-label="Leaf Board 2.0">
@@ -160,13 +175,13 @@ function LeafHero() {
           </dl>
 
           <div className="leaf-hero__actions">
-            <Button asChild size="lg">
-              <Link to="/" hash="contact">
+            <Button asChild size="lg" className="site-cta">
+              <a href="#preorder">
                 Pre-order the Leaf Board
                 <ArrowRight aria-hidden="true" />
-              </Link>
+              </a>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline" size="lg" className="site-cta">
               <a href="#leaf-specs">View specifications</a>
             </Button>
           </div>
@@ -176,6 +191,8 @@ function LeafHero() {
           <span className="leaf-hero__badge">Made in India</span>
           <img
             src={leafBoard.image}
+            srcSet={`${leafBoard.imageSmall} 900w, ${leafBoard.image} 1200w`}
+            sizes="(min-width: 1024px) 34rem, 100vw"
             alt={leafBoard.imageAlt}
             width={1200}
             height={774}
@@ -228,7 +245,11 @@ function LeafSpecs() {
 
 function LeafFeatures() {
   return (
-    <section className="site-section leaf-features" aria-label="Leaf Board features">
+    <section
+      className="site-section leaf-features"
+      id="leaf-features"
+      aria-label="Leaf Board features"
+    >
       <div className="site-container">
         <div className="shop-section-head">
           <SectionHeader
@@ -265,7 +286,7 @@ function LeafFeatures() {
   );
 }
 
-function LeafVariants() {
+function LeafVariants({ onSelect }: { onSelect: (variant: string) => void }) {
   return (
     <section className="site-section leaf-variants" id="leaf-preorder">
       <div className="site-container">
@@ -310,12 +331,16 @@ function LeafVariants() {
                 <Button
                   asChild
                   variant={variant.featured ? "default" : "outline"}
-                  className="w-full"
+                  className="w-full site-cta"
                 >
-                  <Link to="/" hash="contact">
+                  <a
+                    href="#preorder"
+                    onClick={() => onSelect(variant.name)}
+                    aria-label={`${variant.cta} — ${variant.name}`}
+                  >
                     {variant.cta}
                     <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </Reveal>
@@ -371,7 +396,11 @@ function LeafApplications() {
 
 function LeafResources() {
   return (
-    <section className="site-section leaf-resources" aria-label="Leaf Board documentation">
+    <section
+      className="site-section leaf-resources"
+      id="leaf-docs"
+      aria-label="Leaf Board documentation"
+    >
       <div className="site-container">
         <div className="shop-section-head">
           <SectionHeader
@@ -467,13 +496,13 @@ function ShopCta() {
           </p>
         </div>
         <div className="shop-cta__actions">
-          <Button asChild variant="glass" size="lg">
-            <Link to="/" hash="contact">
+          <Button asChild variant="glass" size="lg" className="site-cta">
+            <a href="#preorder">
               Pre-order the Leaf Board
               <ArrowRight aria-hidden="true" />
-            </Link>
+            </a>
           </Button>
-          <Button asChild variant="footer" size="lg">
+          <Button asChild variant="footer" size="lg" className="site-cta">
             <Link to="/training">Explore training</Link>
           </Button>
         </div>
@@ -483,13 +512,17 @@ function ShopCta() {
 }
 
 export function ProductsPage() {
+  const [selectedVariant, setSelectedVariant] = useState(leafBoard.variants[0]?.name ?? "");
+
   return (
     <>
       <ShopHero />
+      <ShopJumpNav />
       <LeafHero />
       <LeafSpecs />
       <LeafFeatures />
-      <LeafVariants />
+      <LeafVariants onSelect={setSelectedVariant} />
+      <PreorderForm selectedVariant={selectedVariant} onVariantChange={setSelectedVariant} />
       <LeafApplications />
       <LeafResources />
       <ProcessSection />

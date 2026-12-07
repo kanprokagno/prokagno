@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Lightbulb } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Lightbulb, Pause, Play } from "lucide-react";
 
 import { ContactSection } from "@/components/contact-section";
 import { GlassPanel } from "@/components/editorial/glass-panel";
@@ -34,9 +34,12 @@ const capabilityMarquee = [
 
 function HomeHero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const activeSlide = heroSlides[activeIndex] ?? heroSlides[0];
 
   useEffect(() => {
+    if (paused || hovered) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setInterval(() => {
@@ -44,7 +47,7 @@ function HomeHero() {
     }, 6500);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [paused, hovered]);
 
   if (!activeSlide) return null;
 
@@ -53,7 +56,14 @@ function HomeHero() {
   }
 
   return (
-    <section className="home-hero" aria-label="KanProkaGno Innovation Private Limited capabilities">
+    <section
+      className="home-hero"
+      aria-label="KanProkaGno Innovation Private Limited capabilities"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setHovered(true)}
+      onBlurCapture={() => setHovered(false)}
+    >
       <div className="site-container home-hero__inner">
         <div className="home-hero__copy">
           <p className="site-eyebrow">Technology · Training · Enterprise</p>
@@ -65,14 +75,20 @@ function HomeHero() {
             and enterprise delivery — turning ambitious ideas into systems people can actually use.
           </p>
 
+          <ul className="home-hero__chips" aria-label="What we bring">
+            <li>Made in India hardware</li>
+            <li>Hands-on training</li>
+            <li>Enterprise delivery</li>
+          </ul>
+
           <div className="home-hero__actions">
-            <Button asChild size="lg">
+            <Button asChild size="lg" className="site-cta">
               <Link to="/" hash="services">
                 Explore our services
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg">
+            <Button asChild variant="outline" size="lg" className="site-cta">
               <Link to="/" hash="contact">
                 Talk to our team
               </Link>
@@ -93,19 +109,24 @@ function HomeHero() {
 
         <div className="home-hero__media">
           <div className="home-hero__frame">
-            <SmartImage
-              key={activeSlide.image}
-              className="home-hero__image"
-              src={activeSlide.image}
-              alt={activeSlide.imageAlt}
-              fallbackLabel={activeSlide.label}
-              fetchPriority="high"
-              decoding="async"
-            />
+            {heroSlides.map((slide, index) => (
+              <SmartImage
+                key={slide.image}
+                className="home-hero__image"
+                data-active={index === activeIndex}
+                src={slide.image}
+                alt={index === activeIndex ? slide.imageAlt : ""}
+                aria-hidden={index !== activeIndex}
+                fallbackLabel={slide.label}
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                decoding="async"
+              />
+            ))}
             <div className="home-hero__frame-grain" aria-hidden="true" />
           </div>
 
-          <GlassPanel className="home-hero__glass" aria-live="polite">
+          <GlassPanel className="home-hero__glass">
             <div className="home-hero__glass-top">
               <span className="site-eyebrow">
                 Capability {String(activeIndex + 1).padStart(2, "0")} /{" "}
@@ -136,8 +157,18 @@ function HomeHero() {
                 >
                   <ArrowRight aria-hidden="true" />
                 </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label={paused ? "Play capability slideshow" : "Pause capability slideshow"}
+                  aria-pressed={paused}
+                  onClick={() => setPaused((current) => !current)}
+                >
+                  {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+                </Button>
               </div>
-              <div className="home-hero__dots" aria-label="Capability slides">
+              <div className="home-hero__dots" role="group" aria-label="Capability slides">
                 {heroSlides.map((slide, index) => (
                   <button
                     key={slide.label}
@@ -155,6 +186,78 @@ function HomeHero() {
             </div>
           </GlassPanel>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ProductSpotlight() {
+  return (
+    <section className="site-section home-product" aria-label="Leaf Board 2.0 flagship product">
+      <div className="site-container home-product__inner">
+        <Reveal className="home-product__media">
+          <span className="home-product__badge">Flagship · Made in India</span>
+          <SmartImage
+            className="home-product__image"
+            src={siteAssets.leafBoard}
+            srcSet={`${siteAssets.leafBoardSmall} 900w, ${siteAssets.leafBoard} 1200w`}
+            sizes="(min-width: 1024px) 34rem, 100vw"
+            width={1200}
+            height={774}
+            alt="Leaf Board 2.0 dual-core STM32 and ESP32 development board"
+            fallbackLabel="Leaf Board 2.0"
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="home-product__chips" aria-hidden="true">
+            <span>STM32U575</span>
+            <span>ESP32-S3</span>
+            <span>Wi-Fi + BLE</span>
+          </div>
+        </Reveal>
+
+        <Reveal delay={110} className="home-product__copy">
+          <p className="site-eyebrow">Our product</p>
+          <h2 className="home-product__title">
+            A board built for <em>real projects.</em>
+          </h2>
+          <p className="home-product__lead">
+            The Leaf Board 2.0 pairs an STM32U575 microcontroller with an ESP32-S3 wireless SoC —
+            real-time control on one side, Wi-Fi and Bluetooth on the other. One board for robotics,
+            connected devices, and hands-on learning.
+          </p>
+
+          <ul className="home-product__list">
+            <li>
+              <Check size={16} aria-hidden="true" />
+              Dual-core architecture, 16 or 32 GPIO
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              7–12 V input with back-voltage protection
+            </li>
+            <li>
+              <Check size={16} aria-hidden="true" />
+              Documentation and setup support included
+            </li>
+          </ul>
+
+          <div className="home-product__actions">
+            <Button asChild size="lg" className="site-cta">
+              <Link to="/products">
+                Explore the Leaf Board
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="site-cta">
+              <Link to="/products" hash="preorder">
+                Pre-order
+              </Link>
+            </Button>
+          </div>
+
+          <p className="home-product__note">Pre-orders open · 16 and 32 GPIO variants</p>
+        </Reveal>
       </div>
     </section>
   );
@@ -274,7 +377,7 @@ function MottoSection() {
   }, []);
 
   return (
-    <section className="site-section motto-section" id="moto">
+    <section className="site-section motto-section" id="motto">
       <div className="site-container">
         <div className="motto-section__head">
           <SectionHeader
@@ -483,13 +586,13 @@ function CtaBand() {
               there — with technology that earns its place.
             </p>
             <div className="cta-band__actions">
-              <Button asChild size="lg">
+              <Button asChild size="lg" className="site-cta">
                 <Link to="/" hash="contact">
                   Start a conversation
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="site-cta">
                 <Link to="/products">See our products</Link>
               </Button>
             </div>
@@ -505,6 +608,7 @@ export function HomePage() {
     <>
       <HomeHero />
       <Marquee items={capabilityMarquee} />
+      <ProductSpotlight />
       <AboutPreview />
       <MottoSection />
       <StrategySection />

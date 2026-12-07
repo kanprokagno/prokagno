@@ -14,7 +14,7 @@ const organizationSchema = {
   foundingDate: "2023",
   contactPoint: {
     "@type": "ContactPoint",
-    email: "contact@prokagno.co.in",
+    email: "info@prokagno.co.in",
     contactType: "customer service",
   },
   sameAs: [

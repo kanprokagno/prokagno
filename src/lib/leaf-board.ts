@@ -13,6 +13,8 @@ export type LeafFeature = {
 
 export type LeafVariant = {
   name: string;
+  /** Compact label for selects and tight UI. */
+  shortName?: string;
   badge?: string;
   price: number | null;
   priceNote: string;
@@ -37,6 +39,7 @@ export const leafBoard = {
   name: "Leaf Board 2.0",
   descriptor: "Dual-core STM32 + ESP32 development board",
   image: siteAssets.leafBoard,
+  imageSmall: siteAssets.leafBoardSmall,
   imageAlt: "Leaf Board 2.0 dual-core STM32 and ESP32 development board",
   stats: [
     { label: "Processing", value: "STM32U575", detail: "Cortex-M33 · 160 MHz" },
@@ -155,6 +158,7 @@ export const leafBoard = {
   variants: [
     {
       name: "Leaf Board 2.0 — 16 GPIO",
+      shortName: "16 GPIO",
       badge: "Popular",
       price: 5999,
       priceNote: "",
@@ -169,6 +173,7 @@ export const leafBoard = {
     },
     {
       name: "Leaf Board 2.0 — 32 GPIO",
+      shortName: "32 GPIO",
       badge: "Best value",
       price: 9999,
       priceNote: "",
@@ -177,6 +182,7 @@ export const leafBoard = {
     },
     {
       name: "Classroom & bulk",
+      shortName: "Classroom & bulk",
       badge: "For teams",
       price: null,
       priceNote: "Volume pricing",

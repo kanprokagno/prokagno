@@ -36,7 +36,7 @@ export function SiteFooter() {
             Our mission is to provide quality products and services through innovation, integrity,
             and practical technology solutions.
           </p>
-          <Button asChild variant="footer" className="mt-6">
+          <Button asChild variant="footer" className="mt-6 site-cta">
             <Link to="/" hash="contact">
               Start a conversation
               <ArrowUpRight aria-hidden="true" />
@@ -46,7 +46,7 @@ export function SiteFooter() {
 
         <div className="site-footer__grid">
           <section>
-            <h2 className="site-footer__heading">Explore</h2>
+            <h3 className="site-footer__heading">Explore</h3>
             <ul className="site-footer__links">
               <li>
                 <Link to="/about">About us</Link>
@@ -71,7 +71,7 @@ export function SiteFooter() {
           </section>
 
           <section>
-            <h2 className="site-footer__heading">Learn</h2>
+            <h3 className="site-footer__heading">Learn</h3>
             <ul className="site-footer__links">
               <li>
                 <Link to="/training">Training programs</Link>
@@ -94,7 +94,7 @@ export function SiteFooter() {
           </section>
 
           <section>
-            <h2 className="site-footer__heading">Contact</h2>
+            <h3 className="site-footer__heading">Contact</h3>
             <ul className="site-footer__contact">
               <li>
                 <Mail size={15} aria-hidden="true" />
@@ -114,7 +114,7 @@ export function SiteFooter() {
               </li>
             </ul>
 
-            <h2 className="site-footer__heading mt-7">Follow</h2>
+            <h3 className="site-footer__heading mt-7">Follow</h3>
             <div className="site-footer__socials">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
