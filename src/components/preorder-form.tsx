@@ -4,7 +4,7 @@ import { AlertCircle, ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { leafBoard } from "@/lib/leaf-board";
+import { souryaPro } from "@/lib/sourya-pro";
 
 interface PreorderFormProps {
   selectedVariant: string;
@@ -26,8 +26,8 @@ const initialForm = {
   useCase: "",
 };
 
-function formatPrice(variant: (typeof leafBoard.variants)[number]) {
-  return variant.price !== null ? `₹${variant.price.toLocaleString("en-IN")}` : variant.priceNote;
+function formatPrice(variant: (typeof souryaPro.variants)[number]) {
+  return variant.priceNote;
 }
 
 export function PreorderForm({ selectedVariant, onVariantChange }: PreorderFormProps) {
@@ -37,7 +37,7 @@ export function PreorderForm({ selectedVariant, onVariantChange }: PreorderFormP
     null,
   );
 
-  const variant = leafBoard.variants.find((item) => item.name === selectedVariant);
+  const variant = souryaPro.variants.find((item) => item.name === selectedVariant);
   const feedbackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export function PreorderForm({ selectedVariant, onVariantChange }: PreorderFormP
     const quantity = Math.max(1, Number(form.quantity) || 1);
     const subject = `Pre-order · ${selectedVariant} · Qty ${quantity}`;
     const message = [
-      "Leaf Board 2.0 pre-order request",
+      "SouryaPro pre-order request",
       "",
       `Board: ${selectedVariant}`,
       `Quantity: ${quantity}`,
@@ -101,13 +101,13 @@ export function PreorderForm({ selectedVariant, onVariantChange }: PreorderFormP
   }
 
   return (
-    <section className="site-section preorder" id="preorder" aria-label="Pre-order the Leaf Board">
+    <section className="site-section preorder" id="preorder" aria-label="Pre-order SouryaPro">
       <div className="site-container">
         <div className="shop-section-head">
           <div>
             <p className="site-eyebrow">Pre-order</p>
             <h2 className="preorder__title">
-              Reserve your <em>Leaf Board.</em>
+              Reserve your <em>SouryaPro.</em>
             </h2>
             <div className="site-rule" />
             <p className="preorder__lead">
@@ -141,7 +141,7 @@ export function PreorderForm({ selectedVariant, onVariantChange }: PreorderFormP
                   required
                   onChange={(event) => onVariantChange(event.target.value)}
                 >
-                  {leafBoard.variants.map((item) => (
+                  {souryaPro.variants.map((item) => (
                     <option key={item.name} value={item.name}>
                       {item.shortName ?? item.name} - {formatPrice(item)}
                     </option>

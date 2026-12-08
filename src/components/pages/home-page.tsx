@@ -11,6 +11,7 @@ import { SectionHeader } from "@/components/editorial/section-header";
 import { SmartImage } from "@/components/editorial/smart-image";
 import { Button } from "@/components/ui/button";
 import { siteAssets } from "@/lib/site-assets";
+import { souryaPro } from "@/lib/sourya-pro";
 import {
   companyPrinciples,
   heroSlides,
@@ -193,59 +194,59 @@ function HomeHero() {
 
 function ProductSpotlight() {
   return (
-    <section className="site-section home-product" aria-label="Leaf Board 2.0 flagship product">
+    <section className="site-section home-product" aria-label="SouryaPro flagship product">
       <div className="site-container home-product__inner">
         <Reveal className="home-product__media">
           <span className="home-product__badge">Flagship · Made in India</span>
           <SmartImage
             className="home-product__image"
-            src={siteAssets.leafBoard}
-            srcSet={`${siteAssets.leafBoardSmall} 900w, ${siteAssets.leafBoard} 1200w`}
-            sizes="(min-width: 1024px) 34rem, 100vw"
-            width={1200}
-            height={774}
-            alt="Leaf Board 2.0 dual-core STM32 and ESP32 development board"
-            fallbackLabel="Leaf Board 2.0"
+            src={souryaPro.image}
+            srcSet={`${souryaPro.imageSmall} 420w, ${souryaPro.image} 720w`}
+            sizes="(min-width: 1024px) 26rem, 100vw"
+            width={souryaPro.imageWidth}
+            height={souryaPro.imageHeight}
+            alt={souryaPro.imageAlt}
+            fallbackLabel="SouryaPro"
             loading="lazy"
             decoding="async"
           />
           <div className="home-product__chips" aria-hidden="true">
-            <span>STM32U575</span>
-            <span>ESP32-S3</span>
-            <span>Wi-Fi + BLE</span>
+            <span>STM32 250 MHz</span>
+            <span>ESP32</span>
+            <span>36 GPIO</span>
           </div>
         </Reveal>
 
         <Reveal delay={110} className="home-product__copy">
           <p className="site-eyebrow">Our product</p>
           <h2 className="home-product__title">
-            A board built for <em>real projects.</em>
+            SouryaPro, built for <em>real projects.</em>
           </h2>
           <p className="home-product__lead">
-            The Leaf Board 2.0 pairs an STM32U575 microcontroller with an ESP32-S3 wireless SoC —
-            real-time control on one side, Wi-Fi and Bluetooth on the other. One board for robotics,
-            connected devices, and hands-on learning.
+            Sourya Board 2.0 pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32 — real-time
+            control on one side, Wi-Fi and Bluetooth on the other, and 36 GPIO for everything you
+            plug in.
           </p>
 
           <ul className="home-product__list">
             <li>
               <Check size={16} aria-hidden="true" />
-              Dual-core architecture, 16 or 32 GPIO
+              Dual-controller architecture with 36 GPIO
             </li>
             <li>
               <Check size={16} aria-hidden="true" />
-              7–12 V input with back-voltage protection
+              8-channel 12-bit ADC and PWM for motion
             </li>
             <li>
               <Check size={16} aria-hidden="true" />
-              Documentation and setup support included
+              C, C++ and MicroPython — documentation included
             </li>
           </ul>
 
           <div className="home-product__actions">
             <Button asChild size="lg" className="site-cta">
               <Link to="/products">
-                Explore the Leaf Board
+                Explore SouryaPro
                 <ArrowRight aria-hidden="true" />
               </Link>
             </Button>
@@ -256,7 +257,7 @@ function ProductSpotlight() {
             </Button>
           </div>
 
-          <p className="home-product__note">Pre-orders open · 16 and 32 GPIO variants</p>
+          <p className="home-product__note">Pre-orders open · Pricing confirmed on enquiry</p>
         </Reveal>
       </div>
     </section>

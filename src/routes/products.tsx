@@ -5,20 +5,20 @@ import { ProductsPage } from "@/components/pages/products-page";
 export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
-      { title: "Leaf Board 2.0 & Products | KanProkaGno Innovation Private Limited" },
+      { title: "SouryaPro — Sourya Board 2.0 | KanProkaGno Innovation Private Limited" },
       {
         name: "description",
         content:
-          "Meet the Leaf Board 2.0, a dual-core STM32 + ESP32 development board from KanProkaGno for robotics, IoT, and the classroom.",
+          "SouryaPro (Sourya Board 2.0) pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32 for robotics, IoT, and the classroom. 36 GPIO, USB Type-C, and Wi-Fi + BLE.",
       },
       {
         property: "og:title",
-        content: "Leaf Board 2.0 & Products | KanProkaGno Innovation Private Limited",
+        content: "SouryaPro — Sourya Board 2.0 | KanProkaGno Innovation Private Limited",
       },
       {
         property: "og:description",
         content:
-          "Meet the Leaf Board 2.0 — a dual-core STM32 + ESP32 development board for robotics, IoT, and the classroom.",
+          "Meet SouryaPro — a dual-controller STM32 + ESP32 development board with 36 GPIO, Wi-Fi, Bluetooth, and C, C++ and MicroPython support.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

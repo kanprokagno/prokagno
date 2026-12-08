@@ -21,7 +21,7 @@ export const siteAssets = {
   roboticsTraining: "/images/robotics-training.jpg",
   cyberTraining: "/images/cyber-training.jpg",
   developmentTraining: "/images/development-training.jpg",
-  leafBoard: "/images/leaf-board.webp",
-  leafBoardSmall: "/images/leaf-board-900.webp",
+  souryaPro: "/images/souryapro-board.webp",
+  souryaProSmall: "/images/souryapro-board-small.webp",
   team: "/images/team.jpg",
 } as const;

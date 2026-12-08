@@ -3555,7 +3555,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Products — Leaf Board flagship                                      */
+/* Products — SouryaPro flagship                                      */
 /* ------------------------------------------------------------------ */
 
 @layer components {
@@ -3678,9 +3678,10 @@
   .leaf-hero__media img {
     position: relative;
     z-index: 1;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: clamp(22rem, 44vw, 36rem);
     height: auto;
-    max-width: 33rem;
     filter: drop-shadow(0 24px 32px rgb(24 14 10 / 16%));
     transform: rotate(-2deg);
   }
@@ -3816,6 +3817,117 @@
     color: var(--muted-foreground);
     font-size: 0.8125rem;
     line-height: 1.6;
+  }
+
+  /* Modules & programming ------------------------------------------- */
+
+  .leaf-modules {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .leaf-modules__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: 0.7rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .leaf-module {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .leaf-module__icon {
+    display: grid;
+    width: 2.1rem;
+    height: 2.1rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--sage) 80%, transparent);
+    color: var(--moss);
+    transition:
+      background-color 220ms ease,
+      color 220ms ease,
+      transform 320ms var(--ease-out);
+  }
+
+  .leaf-programming {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border: 1px solid color-mix(in oklab, var(--moss) 26%, var(--line));
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(
+        120% 140% at 100% 0%,
+        color-mix(in oklab, var(--sage) 70%, transparent),
+        transparent 62%
+      ),
+      var(--card);
+  }
+
+  .leaf-programming__copy h3 {
+    max-width: 20ch;
+    margin-top: 0.6rem;
+    font-family: var(--font-display-family);
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .leaf-programming__copy h3 em {
+    color: var(--clay-deep);
+    font-style: italic;
+  }
+
+  .leaf-programming__copy p:not(.site-eyebrow) {
+    max-width: 34rem;
+    margin-top: 0.85rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .leaf-programming__list {
+    display: grid;
+    gap: 0.6rem;
+    align-content: center;
+  }
+
+  .leaf-programming__list li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: color-mix(in oklab, var(--card) 88%, transparent);
+  }
+
+  .leaf-programming__list strong {
+    color: var(--ink);
+    font-family: var(--font-mono-family);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .leaf-programming__list span {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
 
   /* Variants -------------------------------------------------------- */
@@ -4066,6 +4178,11 @@
 
   .leaf-variants__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leaf-programming {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
   }
 }
 
@@ -5010,16 +5127,18 @@
   }
 
   .home-product__image {
-    width: 100%;
+    width: auto;
     height: auto;
-    max-width: 36rem;
+    max-width: min(100%, 24rem);
+    max-height: clamp(20rem, 46vw, 31rem);
     filter: drop-shadow(0 24px 32px rgb(24 14 10 / 16%));
     transform: rotate(-1.5deg);
     transition: transform 700ms var(--ease-out);
   }
 
   .home-product__media .smart-image-fallback {
-    aspect-ratio: 1200 / 774;
+    aspect-ratio: 720 / 1428;
+    max-width: 22rem;
   }
 
   .home-product__badge {
@@ -5496,6 +5615,17 @@
   }
 
   .leaf-feature:hover .leaf-feature__icon {
+    background: var(--clay);
+    color: var(--band-fg);
+    transform: rotate(-6deg);
+  }
+
+  .leaf-module:hover {
+    border-color: color-mix(in oklab, var(--clay) 34%, var(--line));
+    box-shadow: var(--elevation-soft);
+  }
+
+  .leaf-module:hover .leaf-module__icon {
     background: var(--clay);
     color: var(--band-fg);
     transform: rotate(-6deg);
