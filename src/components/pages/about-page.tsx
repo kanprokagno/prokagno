@@ -18,6 +18,7 @@ import { SectionHeader } from "@/components/editorial/section-header";
 import { Button } from "@/components/ui/button";
 import { companyPrinciples } from "@/lib/company-content";
 import { siteAssets } from "@/lib/site-assets";
+import { souryaPro } from "@/lib/sourya-pro";
 
 const values = [
   {
@@ -259,6 +260,78 @@ function PrinciplesSection() {
   );
 }
 
+function CapabilitySection() {
+  return (
+    <section className="site-section about-capability-section" id="capability">
+      <div className="site-container">
+        <SectionHeader
+          eyebrow="Our capability"
+          title={
+            <>
+              Hardware we build <em>ourselves.</em>
+            </>
+          }
+          description="Sourya Board 2.0 is our in-house embedded platform — designed in India, documented in full, and ready for classrooms, labs, and field deployments."
+        />
+
+        <Link
+          to="/products"
+          className="about-capability"
+          aria-label="Sourya Board 2.0 — open the product page"
+        >
+          <div className="about-capability__media">
+            <span className="about-capability__tag">Flagship hardware</span>
+            <img
+              src={souryaPro.image}
+              srcSet={`${souryaPro.imageSmall} 420w, ${souryaPro.image} 720w`}
+              sizes="(min-width: 1024px) 24rem, 70vw"
+              alt={souryaPro.imageAlt}
+              width={souryaPro.imageWidth}
+              height={souryaPro.imageHeight}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div className="about-capability__body">
+            <p className="site-eyebrow">Flagship board · Made in India</p>
+            <h3>Sourya Board 2.0</h3>
+            <p className="about-capability__copy">
+              A dual-controller development platform that pairs a high-performance STM32 with an
+              ESP32 for connectivity. Real-time control on one side, Wi-Fi and Bluetooth on the
+              other, and 36 GPIO for everything you plug in.
+            </p>
+
+            <ul className="about-capability__stats">
+              <li>
+                <strong>STM32</strong>
+                <span>Cortex-M4 · 250 MHz</span>
+              </li>
+              <li>
+                <strong>ESP32</strong>
+                <span>Wi-Fi + Bluetooth</span>
+              </li>
+              <li>
+                <strong>36 GPIO</strong>
+                <span>8-channel 12-bit ADC</span>
+              </li>
+              <li>
+                <strong>C / C++</strong>
+                <span>MicroPython ready</span>
+              </li>
+            </ul>
+
+            <span className="about-capability__cta">
+              Explore Sourya Board 2.0
+              <ArrowRight aria-hidden="true" />
+            </span>
+          </div>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function ShowcaseSection() {
   return (
     <section className="site-section showcase-section" id="work">
@@ -354,6 +427,7 @@ export function AboutPage() {
       <MissionSection />
       <BrandSection />
       <PrinciplesSection />
+      <CapabilitySection />
       <ShowcaseSection />
       <CredentialsBand />
       <AboutCta />
