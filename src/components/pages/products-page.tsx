@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check, FileText } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Car,
+  Check,
+  FileText,
+  Package,
+  Plane,
+  Route,
+} from "lucide-react";
 
 import { Reveal } from "@/components/editorial/reveal";
 import { SectionHeader } from "@/components/editorial/section-header";
@@ -46,12 +55,35 @@ const boardViews = [
   },
 ];
 
+const boardPins = [
+  "16 / 32 / 64 GPIO",
+  "3 USART",
+  "2 I²C",
+  "6 ADC",
+  "1 VIN",
+  "+3.3 V / +5 V",
+  "1 RESET",
+  "4 GND",
+];
+
+const droneApplications = [
+  { icon: Plane, label: "Drone", detail: "Aerial survey, inspection and field monitoring" },
+  { icon: Package, label: "Cargo", detail: "Short-range payload and supply runs" },
+  { icon: Car, label: "Autonomous vehicle", detail: "Driverless ground platforms" },
+  {
+    icon: Route,
+    label: "Autonomous line follower",
+    detail: "Routing, competition and factory floors",
+  },
+];
+
 function ShopJumpNav() {
   return (
     <nav className="shop-jump" aria-label="On this page">
       <div className="site-container shop-jump__inner">
         <a href="#souryapro">Overview</a>
         <a href="#souryapro-board">Board</a>
+        <a href="#souryapro-drone">Drone</a>
         <a href="#souryapro-specs">Specifications</a>
         <a href="#souryapro-features">Features</a>
         <a href="#souryapro-modules">Modules</a>
@@ -104,6 +136,123 @@ function SouryaBoardGallery() {
               </div>
             </Reveal>
           ))}
+        </div>
+
+        <div className="shop-board__detail">
+          <Reveal className="shop-board__rationale">
+            <p className="site-eyebrow">Why a leaf</p>
+            <p>
+              The board is shaped after a peepal leaf, so the platform carries a recognisable form
+              without giving up any of its function. Nature-inspired design sits on top of a fully
+              operational board — a deliberate detail you can see before you power it up.
+            </p>
+          </Reveal>
+
+          <Reveal delay={80} className="shop-board__header">
+            <p className="site-eyebrow">Header breakout · 40 pins</p>
+            <ul className="shop-board__pins">
+              {boardPins.map((pin) => (
+                <li key={pin}>{pin}</li>
+              ))}
+            </ul>
+            <p className="shop-board__header-note">
+              Development-kit header map, published with the SouryaPro deck.
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SouryaDroneSection() {
+  return (
+    <section
+      className="site-section shop-drone"
+      id="souryapro-drone"
+      aria-label="Sourya drone built by KanProkaGno"
+    >
+      <div className="site-container">
+        <div className="shop-section-head">
+          <SectionHeader
+            eyebrow="Drone"
+            title={
+              <>
+                The same board, <em>airborne.</em>
+              </>
+            }
+            description="Sourya Board 2.0 does not stay on the bench. It sits at the centre of the quadcopter our team designs, assembles and flies."
+          />
+          <p className="shop-section-note">In-house airframe · Sourya-powered</p>
+        </div>
+
+        <div className="shop-drone__grid">
+          <Reveal className="shop-drone__media">
+            <span className="shop-drone__tag">Team build</span>
+            <img
+              src={siteAssets.souryaProDrone}
+              alt="The KanProkaGno team's Sourya-powered quadcopter, with the leaf-shaped board mounted at its centre"
+              width={900}
+              height={852}
+              loading="lazy"
+              decoding="async"
+            />
+            <p className="shop-drone__caption">Sourya-powered quadcopter · flown by the team</p>
+          </Reveal>
+
+          <Reveal delay={80} className="shop-drone__body">
+            <h3 className="shop-drone__title">A working platform, not a mock-up.</h3>
+            <p className="shop-drone__lede">
+              The drone runs on the same dual-controller architecture as the board: the STM32 keeps
+              real-time control tight, while the ESP32 carries the wireless link and telemetry.
+            </p>
+            <p>
+              That makes it the shortest route from a prototype on the desk to something that
+              actually leaves the ground — and a live reference for teams building their own aerial
+              platform.
+            </p>
+
+            <ul className="shop-drone__facts">
+              <li>
+                <strong>STM32 + ESP32</strong>
+                <span>Real-time control and connectivity on one board</span>
+              </li>
+              <li>
+                <strong>In-house build</strong>
+                <span>Designed, assembled and flight-tested by our team</span>
+              </li>
+              <li>
+                <strong>Open to collaboration</strong>
+                <span>Payload, autonomy and inspection work with partners</span>
+              </li>
+            </ul>
+
+            <div className="shop-drone__apps">
+              <p className="site-eyebrow">Application areas</p>
+              <ul>
+                {droneApplications.map((application) => (
+                  <li key={application.label}>
+                    <span className="shop-drone__app-icon">
+                      <application.icon size={16} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <strong>{application.label}</strong>
+                      <span>{application.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="shop-drone__actions">
+              <Button asChild variant="outline">
+                <Link to="/" hash="contact">
+                  Discuss a drone build
+                  <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -296,6 +445,7 @@ export function ProductsPage() {
       <SouryaPoster />
       <ShopJumpNav />
       <SouryaBoardGallery />
+      <SouryaDroneSection />
       <SouryaVariants onSelect={setSelectedVariant} />
       <PreorderForm selectedVariant={selectedVariant} onVariantChange={setSelectedVariant} />
       <SouryaResources />
