@@ -1,6 +1,19 @@
 import { siteAssets } from "@/lib/site-assets";
 
-export const heroSlides = [
+export type HeroSlide = {
+  label: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  /** How the image fills the hero frame. Cut-out product shots use contain. */
+  fit?: "cover" | "contain";
+  /** Multiply a white studio background into the frame so it blends. */
+  imageBlend?: boolean;
+  cta?: { label: string; to: "/products" };
+};
+
+export const heroSlides: HeroSlide[] = [
   {
     label: "Internet of Things",
     title: "Connected systems. Better decisions.",
@@ -14,8 +27,21 @@ export const heroSlides = [
     title: "A clearer view from above.",
     description:
       "Drone services support aerial surveying, precision agriculture, and real-time monitoring with greater efficiency and accuracy.",
-    image: siteAssets.droneHero,
-    imageAlt: "A drone flying over an open landscape",
+    image: siteAssets.souryaProDrone,
+    imageAlt:
+      "A Sourya-powered drone built by the KanProkaGno team, with the leaf-shaped board at its centre",
+    fit: "contain",
+    imageBlend: true,
+  },
+  {
+    label: "Sourya Board 2.0",
+    title: "Our own hardware. Built to build on.",
+    description:
+      "Sourya Board 2.0 pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32, 36 GPIO and an 8-channel ADC — the in-house platform behind our drones, robots and IoT builds.",
+    image: siteAssets.souryaProBoardAngle,
+    imageAlt: "The Sourya Board 2.0 leaf-shaped PCB",
+    fit: "contain",
+    cta: { label: "Explore Sourya Board 2.0", to: "/products" },
   },
 ];
 

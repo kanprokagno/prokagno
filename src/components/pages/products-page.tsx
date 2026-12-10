@@ -7,6 +7,7 @@ import { SectionHeader } from "@/components/editorial/section-header";
 import { PreorderForm } from "@/components/preorder-form";
 import { SouryaPoster } from "@/components/pages/sourya-poster";
 import { Button } from "@/components/ui/button";
+import { siteAssets } from "@/lib/site-assets";
 import { souryaPro } from "@/lib/sourya-pro";
 
 const orderSteps = [
@@ -26,11 +27,31 @@ const orderSteps = [
   },
 ];
 
+const boardViews = [
+  {
+    image: siteAssets.souryaProBoardView1,
+    alt: "Sourya Board 2.0 top view: a leaf-shaped green PCB with edge-mounted headers, the ESP32 module and a USB-C port",
+    label: "Top view",
+    meta: "Leaf outline · edge-mounted headers",
+    width: 1263,
+    height: 664,
+  },
+  {
+    image: siteAssets.souryaProBoardView2,
+    alt: "Sourya Board 2.0 viewed from the opposite edge, showing the STM32, the ESP32 and the power section",
+    label: "Board detail",
+    meta: "STM32 · ESP32 · 36 GPIO",
+    width: 1234,
+    height: 680,
+  },
+];
+
 function ShopJumpNav() {
   return (
     <nav className="shop-jump" aria-label="On this page">
       <div className="site-container shop-jump__inner">
         <a href="#souryapro">Overview</a>
+        <a href="#souryapro-board">Board</a>
         <a href="#souryapro-specs">Specifications</a>
         <a href="#souryapro-features">Features</a>
         <a href="#souryapro-modules">Modules</a>
@@ -40,6 +61,52 @@ function ShopJumpNav() {
         <a href="#souryapro-docs">Documentation</a>
       </div>
     </nav>
+  );
+}
+
+function SouryaBoardGallery() {
+  return (
+    <section
+      className="site-section shop-board"
+      id="souryapro-board"
+      aria-label="Sourya Board 2.0 board photos"
+    >
+      <div className="site-container">
+        <div className="shop-section-head">
+          <SectionHeader
+            eyebrow="The board"
+            title={
+              <>
+                Leaf-shaped, <em>by design.</em>
+              </>
+            }
+            description="The custom PCB carries the STM32 and ESP32 on a leaf outline, with headers along the edge so sensors, displays and motors plug straight in."
+          />
+          <p className="shop-section-note">Custom leaf-shaped PCB · Made in India</p>
+        </div>
+
+        <div className="shop-board__grid">
+          {boardViews.map((view, index) => (
+            <Reveal key={view.label} delay={index * 80} className="shop-board__item">
+              <div className="shop-board__media">
+                <img
+                  src={view.image}
+                  alt={view.alt}
+                  width={view.width}
+                  height={view.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="shop-board__caption">
+                <h3>{view.label}</h3>
+                <p>{view.meta}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -228,6 +295,7 @@ export function ProductsPage() {
     <>
       <SouryaPoster />
       <ShopJumpNav />
+      <SouryaBoardGallery />
       <SouryaVariants onSelect={setSelectedVariant} />
       <PreorderForm selectedVariant={selectedVariant} onVariantChange={setSelectedVariant} />
       <SouryaResources />

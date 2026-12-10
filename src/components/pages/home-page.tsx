@@ -113,7 +113,11 @@ function HomeHero() {
             {heroSlides.map((slide, index) => (
               <SmartImage
                 key={slide.image}
-                className="home-hero__image"
+                className={cn(
+                  "home-hero__image",
+                  slide.fit === "contain" && "home-hero__image--contain",
+                  slide.imageBlend && "home-hero__image--blend",
+                )}
                 data-active={index === activeIndex}
                 src={slide.image}
                 alt={index === activeIndex ? slide.imageAlt : ""}
@@ -137,6 +141,13 @@ function HomeHero() {
             </div>
             <h2 className="home-hero__glass-title">{activeSlide.title}</h2>
             <p className="home-hero__glass-copy">{activeSlide.description}</p>
+
+            {activeSlide.cta ? (
+              <Link className="home-hero__glass-link" to={activeSlide.cta.to}>
+                {activeSlide.cta.label}
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            ) : null}
 
             <div className="home-hero__controls">
               <div className="home-hero__arrows">
