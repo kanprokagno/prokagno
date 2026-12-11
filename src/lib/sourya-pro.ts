@@ -18,7 +18,7 @@ export type SouryaProResource = {
 
 export const souryaPro = {
   name: "SouryaPro",
-  fullName: "Sourya Board 2.0",
+  fullName: "SouryaPro Board 2.0",
   descriptor: "Smart embedded development platform — STM32 + ESP32",
   tagline: "Engineered for intelligent. Empowered for tomorrow.",
   image: siteAssets.souryaPro,
@@ -35,7 +35,7 @@ export const souryaPro = {
       features: [
         "STM32 Cortex-M4 up to 250 MHz",
         "ESP32 dual-core Wi-Fi + BLE",
-        "36 GPIO · 8-channel 12-bit ADC",
+        "32 GPIO · 8-channel 12-bit ADC",
         "USB Type-C programming",
       ],
       cta: "Pre-order SouryaPro",

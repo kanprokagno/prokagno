@@ -39,7 +39,7 @@ const orderSteps = [
 const boardViews = [
   {
     image: siteAssets.souryaProBoardView1,
-    alt: "Sourya Board 2.0 top view: a leaf-shaped green PCB with edge-mounted headers, the ESP32 module and a USB-C port",
+    alt: "SouryaPro Board 2.0 top view: a leaf-shaped green PCB with edge-mounted headers, the ESP32 module and a USB-C port",
     label: "Top view",
     meta: "Leaf outline · edge-mounted headers",
     width: 1263,
@@ -47,9 +47,9 @@ const boardViews = [
   },
   {
     image: siteAssets.souryaProBoardView2,
-    alt: "Sourya Board 2.0 viewed from the opposite edge, showing the STM32, the ESP32 and the power section",
+    alt: "SouryaPro Board 2.0 viewed from the opposite edge, showing the STM32, the ESP32 and the power section",
     label: "Board detail",
-    meta: "STM32 · ESP32 · 36 GPIO",
+    meta: "STM32 · ESP32 · 32 GPIO",
     width: 1234,
     height: 680,
   },
@@ -101,7 +101,7 @@ function SouryaBoardGallery() {
     <section
       className="site-section shop-board"
       id="souryapro-board"
-      aria-label="Sourya Board 2.0 board photos"
+      aria-label="SouryaPro Board 2.0 board photos"
     >
       <div className="site-container">
         <div className="shop-section-head">
@@ -170,7 +170,7 @@ function SouryaDroneSection() {
     <section
       className="site-section shop-drone"
       id="souryapro-drone"
-      aria-label="Sourya drone built by KanProkaGno"
+      aria-label="SouryaPro drone built by KanProkaGno"
     >
       <div className="site-container">
         <div className="shop-section-head">
@@ -181,9 +181,9 @@ function SouryaDroneSection() {
                 The same board, <em>airborne.</em>
               </>
             }
-            description="Sourya Board 2.0 does not stay on the bench. It sits at the centre of the quadcopter our team designs, assembles and flies."
+            description="SouryaPro Board 2.0 does not stay on the bench. It sits at the centre of the quadcopter our team designs, assembles and flies."
           />
-          <p className="shop-section-note">In-house airframe · Sourya-powered</p>
+          <p className="shop-section-note">In-house airframe · SouryaPro-powered</p>
         </div>
 
         <div className="shop-drone__grid">
@@ -191,13 +191,13 @@ function SouryaDroneSection() {
             <span className="shop-drone__tag">Team build</span>
             <img
               src={siteAssets.souryaProDrone}
-              alt="The KanProkaGno team's Sourya-powered quadcopter, with the leaf-shaped board mounted at its centre"
+              alt="The KanProkaGno team's SouryaPro-powered quadcopter, with the leaf-shaped board mounted at its centre"
               width={900}
               height={852}
               loading="lazy"
               decoding="async"
             />
-            <p className="shop-drone__caption">Sourya-powered quadcopter · flown by the team</p>
+            <p className="shop-drone__caption">SouryaPro-powered quadcopter · flown by the team</p>
           </Reveal>
 
           <Reveal delay={80} className="shop-drone__body">

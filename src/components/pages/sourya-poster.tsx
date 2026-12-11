@@ -64,7 +64,7 @@ const specGroups = [
   {
     icon: CircuitBoard,
     label: "GPIO",
-    lines: ["36 GPIO Pins (3.3 V Logic)", "Multiple GPIO Expansion"],
+    lines: ["32 GPIO Pins (3.3 V Logic)", "Multiple GPIO Expansion"],
   },
   {
     icon: Activity,
@@ -194,12 +194,12 @@ function BrandBlock() {
   return (
     <div className="sp-brand">
       <p className="sp-brand__lockup">
-        <span className="sp-brand__name">Sourya</span>
+        <span className="sp-brand__name">SouryaPro</span>
         <span className="sp-brand__version">2.0</span>
       </p>
 
       <h1 className="sp-wordmark">
-        Sourya{" "}
+        SouryaPro{" "}
         <span>Board 2.0</span>
       </h1>
 
@@ -292,10 +292,10 @@ function AboutPanel() {
     <div className="sp-card sp-about">
       <p className="sp-card__head sp-card__head--navy">
         <Info size={14} strokeWidth={2} aria-hidden="true" />
-        About Sourya Board 2.0
+        About SouryaPro Board 2.0
       </p>
       <p className="sp-about__copy">
-        Sourya Board 2.0 is a next-generation embedded development platform that combines the
+        SouryaPro Board 2.0 is a next-generation embedded development platform that combines the
         high-performance STM32 microcontroller with ESP32 connectivity. It is designed for students,
         researchers, innovators and industries to build smart, connected and intelligent solutions.
       </p>
@@ -507,7 +507,7 @@ function PosterBand() {
 
 export function SouryaPoster() {
   return (
-    <section className="sourya-poster" id="souryapro" aria-label="Sourya Board 2.0 poster">
+    <section className="sourya-poster" id="souryapro" aria-label="SouryaPro Board 2.0 poster">
       <div className="site-container">
         <div className="sp-top">
           <BrandBlock />
@@ -524,7 +524,7 @@ export function SouryaPoster() {
               decoding="async"
             />
             <p className="sp-media__caption">
-              Sourya Board 2.0 · Smart embedded development platform
+              SouryaPro Board 2.0 · Smart embedded development platform
             </p>
           </div>
         </div>
@@ -541,7 +541,7 @@ export function SouryaPoster() {
 
         <div className="sp-lists">
           <CardList title="Key features" items={keyFeatures} tone="navy" id="souryapro-features" />
-          <CardList title="Why choose Sourya board?" items={whyChoose} tone="green" />
+          <CardList title="Why choose SouryaPro board?" items={whyChoose} tone="green" />
           <ProgrammingPanel />
         </div>
 

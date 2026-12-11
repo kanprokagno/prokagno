@@ -224,7 +224,7 @@ function ProductSpotlight() {
           <div className="home-product__chips" aria-hidden="true">
             <span>STM32 250 MHz</span>
             <span>ESP32</span>
-            <span>36 GPIO</span>
+            <span>32 GPIO</span>
           </div>
         </Reveal>
 
@@ -234,15 +234,15 @@ function ProductSpotlight() {
             SouryaPro, built for <em>real projects.</em>
           </h2>
           <p className="home-product__lead">
-            Sourya Board 2.0 pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32 — real-time
-            control on one side, Wi-Fi and Bluetooth on the other, and 36 GPIO for everything you
+            SouryaPro Board 2.0 pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32 — real-time
+            control on one side, Wi-Fi and Bluetooth on the other, and 32 GPIO for everything you
             plug in.
           </p>
 
           <ul className="home-product__list">
             <li>
               <Check size={16} aria-hidden="true" />
-              Dual-controller architecture with 36 GPIO
+              Dual-controller architecture with 32 GPIO
             </li>
             <li>
               <Check size={16} aria-hidden="true" />

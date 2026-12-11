@@ -29,19 +29,19 @@ export const heroSlides: HeroSlide[] = [
       "Drone services support aerial surveying, precision agriculture, and real-time monitoring with greater efficiency and accuracy.",
     image: siteAssets.souryaProDrone,
     imageAlt:
-      "A Sourya-powered drone built by the KanProkaGno team, with the leaf-shaped board at its centre",
+      "A SouryaPro-powered drone built by the KanProkaGno team, with the leaf-shaped board at its centre",
     fit: "contain",
     imageBlend: true,
   },
   {
-    label: "Sourya Board 2.0",
+    label: "SouryaPro Board 2.0",
     title: "Our own hardware. Built to build on.",
     description:
-      "Sourya Board 2.0 pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32, 36 GPIO and an 8-channel ADC — the in-house platform behind our drones, robots and IoT builds.",
+      "SouryaPro Board 2.0 pairs a 250 MHz STM32 Cortex-M4 with a dual-core ESP32, 32 GPIO and an 8-channel ADC — the in-house platform behind our drones, robots and IoT builds.",
     image: siteAssets.souryaProBoardAngle,
-    imageAlt: "The Sourya Board 2.0 leaf-shaped PCB",
+    imageAlt: "The SouryaPro Board 2.0 leaf-shaped PCB",
     fit: "contain",
-    cta: { label: "Explore Sourya Board 2.0", to: "/products" },
+    cta: { label: "Explore SouryaPro Board 2.0", to: "/products" },
   },
 ];
 
