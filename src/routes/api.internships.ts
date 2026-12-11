@@ -165,34 +165,63 @@ export const Route = createFileRoute("/api/internships")({
           `College: ${application.college ?? "—"}`,
           `Year / programme: ${application.studyYear ?? "—"}`,
           `Portfolio: ${application.portfolio ?? "—"}`,
-          `Resume: ${resumeName} (${resumeSize}, sent by email)`,
+          `Resume: ${resumeName} (${resumeSize})`,
           "",
           application.message,
         ].join("\n");
 
         let saved = false;
+        let resumeStored = false;
         const url = process.env["SUPABASE_URL"];
         const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
         if (url && key) {
           try {
             const { createPublicDataClient } = await import("@/lib/public-data.server");
+            const { saveInternshipApplication } =
+              await import("@/lib/internship-applications.server");
             const client = createPublicDataClient(url, key);
-            const { error: insertError } = await client.from("contact_submissions").insert({
-              name: application.name,
-              email: application.email,
-              subject: headline,
-              message: summary,
-            });
 
-            if (insertError) {
-              console.error("Unable to save an internship application", insertError);
-            } else {
-              saved = true;
+            const result = await saveInternshipApplication(
+              client,
+              {
+                track: application.track,
+                name: application.name,
+                email: application.email,
+                phone: application.phone,
+                college: application.college,
+                studyYear: application.studyYear,
+                portfolio: application.portfolio,
+                note: application.message,
+              },
+              { file: resume, name: resumeName, size: resume.size, type: resume.type },
+            );
+
+            saved = result.saved;
+            resumeStored = Boolean(result.resumePath);
+
+            if (!saved) {
+              // Older deployments may not have the applications table yet; keep the summary.
+              const { error: fallbackError } = await client.from("contact_submissions").insert({
+                name: application.name,
+                email: application.email,
+                subject: headline,
+                message: summary,
+              });
+
+              if (fallbackError) {
+                console.error("Unable to save an internship summary", fallbackError);
+              } else {
+                saved = true;
+              }
             }
           } catch (error) {
             console.error("Unable to save an internship application", error);
           }
         }
+
+        const savedNote = resumeStored
+          ? "Your application and resume are with us."
+          : "Your details are with us. To make sure your resume reaches the right person, email it to info@prokagno.co.in.";
 
         const emailId = process.env["EMAIL_ID"];
         const emailPassword = process.env["EMAIL_PASSWORD"];
@@ -213,8 +242,8 @@ export const Route = createFileRoute("/api/internships")({
             {
               success: true,
               notificationsSent: false,
-              message:
-                "Your details are with us. To make sure your resume reaches the right person, email it to info@prokagno.co.in.",
+              resumeStored,
+              message: savedNote,
             },
             { status: 201 },
           );
@@ -302,9 +331,7 @@ export const Route = createFileRoute("/api/internships")({
               error: saved
                 ? undefined
                 : "We couldn't send your application. Please email your resume to info@prokagno.co.in.",
-              message: saved
-                ? "Your details are with us. To make sure your resume reaches the right person, email it to info@prokagno.co.in."
-                : undefined,
+              message: saved ? savedNote : undefined,
             },
             { status: saved ? 201 : 502 },
           );
@@ -314,6 +341,7 @@ export const Route = createFileRoute("/api/internships")({
           {
             success: true,
             notificationsSent: true,
+            resumeStored,
             message: "Application sent. Check your inbox for a confirmation.",
           },
           { status: 201 },

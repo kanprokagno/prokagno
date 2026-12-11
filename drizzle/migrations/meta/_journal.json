@@ -15,6 +15,13 @@
       "when": 1795952257833,
       "tag": "0001_tighten_kanprokagno_public_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797000395574,
+      "tag": "0002_create_internship_applications",
+      "breakpoints": true
     }
   ]
 }
