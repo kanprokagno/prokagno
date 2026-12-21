@@ -3,6 +3,9 @@ name: Build DomainIndia Deployment
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - domainindia-node
 
 jobs:
   build:
